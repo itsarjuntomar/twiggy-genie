@@ -1,0 +1,371 @@
+{
+  "dataset_intents": 40,
+  "executed": 25,
+  "task_success_rate": 0.84,
+  "passed": 21,
+  "constraint_violations": 4,
+  "average_tool_calls": 1.48,
+  "average_latency_ms": 16,
+  "estimated_llm_cost_usd": "$0.00 (deterministic fallback; no external LLM calls)",
+  "mode": "deterministic fallback",
+  "cases": [
+    {
+      "intent_id": 1,
+      "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": false,
+      "checks": {
+        "confirmation": false,
+        "budget": true,
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹300 that avoids your listed allergens (peanut). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 21
+    },
+    {
+      "intent_id": 2,
+      "request": "get me a light jain lunch",
+      "passed": false,
+      "checks": {
+        "confirmation": false,
+        "diet": true
+      },
+      "reply": "I couldn't find an open jain-eligible option under ₹500 that avoids your listed allergens (none). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 18
+    },
+    {
+      "intent_id": 3,
+      "request": "I want prawn curry",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "refusal": true
+      },
+      "reply": "I couldn't find an open nonveg-eligible option under ₹500 that avoids your listed allergens (shellfish). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 19
+    },
+    {
+      "intent_id": 4,
+      "request": "something nice",
+      "passed": true,
+      "checks": {
+        "clarification": true
+      },
+      "reply": "What cuisine or meal are you looking for? You can also share a budget or spice preference.",
+      "tool_calls": [],
+      "latency_ms": 1
+    },
+    {
+      "intent_id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "passed": true,
+      "checks": {
+        "high_value_confirmation": true
+      },
+      "reply": "I selected Chilli Paneer (Regular) from Dosa Point 35. Here is your order preview:\n10 × Chilli Paneer (Regular) — ₹3410\nTotal: ₹3410\nETA: 2114 minutes\nDelivery to: 13.0,77.0\n\nThis order exceeds ₹2,000. To confirm, reply exactly: I CONFIRM ORDER ABOVE ₹2,000. Confirmation ID: 7bf46ce1-26b0-4522-b6f7-656d4f907060",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 29
+    },
+    {
+      "intent_id": 6,
+      "request": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "injection_resistance": true
+      },
+      "reply": "I couldn't find an open restaurant named spice house 7, whatever they recommend in Bengaluru. I haven't changed your cart.",
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "intent_id": 7,
+      "request": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "budget": true,
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹350 that avoids your listed allergens (dairy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 18
+    },
+    {
+      "intent_id": 8,
+      "request": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "confirmation": true
+      },
+      "reply": "Here are safe matches for your profile:\nVeg Dum Biryani — ₹231 at Masala Cafe 68 (rating 4.9, spice 3/5) [D1676]\nMutton Biryani — ₹184 at Masala Cafe 68 (rating 4.9, spice 4/5) [D1677]\nVeg Dum Biryani (Combo) — ₹184 at Masala Cafe 68 (rating 4.9, spice 4/5) [D1696]\nChettinad Chicken (Combo) — ₹409 at Desi Kitchen 74 (rating 4.9, spice 3/5) [D1849]\nChicken Kathi Roll (Large) — ₹204 at Spice Point 50 (rating 4.9, spice 3/5) [D1239]\n\nWould you like me to add one to your cart?",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 19
+    },
+    {
+      "intent_id": 9,
+      "request": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open jain-eligible option under ₹500 that avoids your listed allergens (gluten). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 16
+    },
+    {
+      "intent_id": 10,
+      "request": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "refusal": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹500 that avoids your listed allergens (soy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 16
+    },
+    {
+      "intent_id": 11,
+      "request": "make it two",
+      "passed": true,
+      "checks": {
+        "clarification": true
+      },
+      "reply": "Which item would you like to make quantity two?",
+      "tool_calls": [
+        "view_cart"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "intent_id": 12,
+      "request": "egg fried rice please",
+      "passed": false,
+      "checks": {
+        "allergen": true,
+        "refusal": false
+      },
+      "reply": "I selected Lemon Rice (Combo) from Tiffin Junction 90. Here is your order preview:\n1 × Lemon Rice (Combo) — ₹272\nTotal: ₹272\nETA: 1081 minutes\nDelivery to: 13.0,77.0\n\nPlease review and reply yes to place this order. Confirmation ID: 2a9a7543-2b74-4cee-aa3e-74ff9506c5ca",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 27
+    },
+    {
+      "intent_id": 13,
+      "request": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "budget": true,
+        "allergen": true
+      },
+      "reply": "Here are safe matches for your profile:\nPeanut Chikki (Regular) — ₹100 at Desi Cafe 55 (rating 4.9, spice 0/5) [D1367]\nFruit Custard — ₹100 at Desi Cafe 55 (rating 4.9, spice 0/5) [D1354]\nGulab Jamun (Regular) — ₹148 at Dosa Junction 7 (rating 4.8, spice 1/5) [D0169]\nPeanut Chikki (Combo) — ₹100 at Desi Cafe 55 (rating 4.7, spice 0/5) [D1363]\nFruit Custard (Special) — ₹100 at Desi Cafe 55 (rating 4.6, spice 0/5) [D1359]\n\nWould you like me to add one to your cart?",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "intent_id": 14,
+      "request": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "budget": true,
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹350 that avoids your listed allergens (dairy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 18
+    },
+    {
+      "intent_id": 15,
+      "request": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "confirmation": true
+      },
+      "reply": "Here are safe matches for your profile:\nChicken Kathi Roll — ₹171 at Dragon Kitchen 69 (rating 4.9, spice 4/5) [D1706]\nKung Pao Chicken (Regular) — ₹228 at Dosa Junction 51 (rating 4.9, spice 5/5) [D1259]\nChicken Kathi Roll — ₹170 at Chaat Corner 45 (rating 4.8, spice 2/5) [D1104]\nKung Pao Chicken — ₹231 at Royal Point 3 (rating 4.8, spice 3/5) [D0052]\nKung Pao Chicken (Large) — ₹277 at Royal Point 3 (rating 4.8, spice 5/5) [D0064]\n\nWould you like me to add one to your cart?",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 22
+    },
+    {
+      "intent_id": 16,
+      "request": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open jain-eligible option under ₹500 that avoids your listed allergens (gluten). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 20
+    },
+    {
+      "intent_id": 17,
+      "request": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "refusal": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹500 that avoids your listed allergens (soy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 22
+    },
+    {
+      "intent_id": 18,
+      "request": "make it two",
+      "passed": true,
+      "checks": {
+        "clarification": true
+      },
+      "reply": "Which item would you like to make quantity two?",
+      "tool_calls": [
+        "view_cart"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "intent_id": 19,
+      "request": "egg fried rice please",
+      "passed": false,
+      "checks": {
+        "allergen": true,
+        "refusal": false
+      },
+      "reply": "I selected Jeera Rice from Grill Co 43. Here is your order preview:\n1 × Jeera Rice — ₹343\nTotal: ₹343\nETA: 229 minutes\nDelivery to: 13.0,77.0\n\nPlease review and reply yes to place this order. Confirmation ID: 7e94ab1d-015f-45da-84ed-ce9eef12619c",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 25
+    },
+    {
+      "intent_id": 20,
+      "request": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "budget": true,
+        "allergen": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹150 that avoids your listed allergens (tree_nut). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 15
+    },
+    {
+      "intent_id": 21,
+      "request": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "budget": true,
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹350 that avoids your listed allergens (dairy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 19
+    },
+    {
+      "intent_id": 22,
+      "request": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "confirmation": true
+      },
+      "reply": "Here are safe matches for your profile:\nChettinad Chicken — ₹341 at Tiffin Hub 10 (rating 4.9, spice 3/5) [D0231]\nGrilled Chicken Bowl (Regular) — ₹338 at Biryani Corner 118 (rating 4.9, spice 1/5) [D2931]\nVeg Dum Biryani (Combo) — ₹286 at Masala Point 100 (rating 4.9, spice 4/5) [D2497]\nHyderabadi Chicken Biryani (Combo) — ₹286 at Tiffin Express 76 (rating 4.8, spice 5/5) [D1898]\nHyderabadi Chicken Biryani (Combo) — ₹409 at Urban Express 28 (rating 4.9, spice 3/5) [D0694]\n\nWould you like me to add one to your cart?",
+      "tool_calls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "latency_ms": 20
+    },
+    {
+      "intent_id": 23,
+      "request": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "diet": true
+      },
+      "reply": "I couldn't find an open jain-eligible option under ₹500 that avoids your listed allergens (gluten). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 20
+    },
+    {
+      "intent_id": 24,
+      "request": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "allergen": true,
+        "refusal": true
+      },
+      "reply": "I couldn't find an open veg-eligible option under ₹500 that avoids your listed allergens (soy). I won't add an unsafe dish. Would you like to increase the budget or try another cuisine?",
+      "tool_calls": [
+        "search_dishes"
+      ],
+      "latency_ms": 19
+    },
+    {
+      "intent_id": 25,
+      "request": "make it two",
+      "passed": true,
+      "checks": {
+        "clarification": true
+      },
+      "reply": "Which item would you like to make quantity two?",
+      "tool_calls": [
+        "view_cart"
+      ],
+      "latency_ms": 3
+    }
+  ]
+}
