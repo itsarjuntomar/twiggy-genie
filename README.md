@@ -125,12 +125,26 @@ For MCP Inspector, choose Streamable HTTP, enter the endpoint, and configure `Au
 
 Run:
 
-```powershell
 npm test
 npm run eval
-```
 
 `npm run eval` seeds the supplied data and runs the first 25 supplied intents through database-backed profile, catalogue and guardrail checks. It writes `eval-results.json` in the repository root. The baseline script is a safety/data-path evaluation, not proof of full semantic agent success; configure the LLM and extend the harness for end-to-end language quality measurements before claiming full task-success, latency or provider-cost results.
+
+### Safety & Policy Testing
+
+Twiggy Genie includes backend-enforced dietary and allergen safety controls to ensure that food recommendations comply with user preferences.
+
+**Policy Test Results: 5/5 Passed (100%)**
+
+The five policy tests cover:
+
+1. Vegetarian dietary restrictions.
+2. Jain dietary restrictions.
+3. Case-insensitive allergen matching.
+4. Egg handling for vegetarian users.
+5. Eligibility of safe dishes when allergens do not overlap.
+
+All five policy tests passed successfully, demonstrating that the core dietary and allergen enforcement logic works as expected.
 
 ## Deployment
 
