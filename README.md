@@ -59,7 +59,7 @@ twiggy-genie/
 4. Copy the environment template:
 
    ```powershell
-   Copy-Item .env.example .env
+   Copy-Item .env.example server/.env
    ```
 
 5. Edit `.env`. Set `DATABASE_URL` and replace `JWT_SECRET` with a long random value. The database itself must already exist; the app creates its tables and imports the dataset at startup.
